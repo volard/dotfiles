@@ -1,0 +1,22 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "control-center-width": 420,
+  "fit-to-screen": true,
+  "notification-window-width": 380,
+  "timeout": 5,
+  "widgets": ["mpris", "volume", "title", "dnd", "notifications"],
+  "widget-config": {
+    "mpris": {
+      "autohide": true,
+      "show-album-art": "when-available",
+      "loop-carousel": true
+    },
+    "volume": {
+      "show-per-app": true,
+      "show-per-app-label": true,
+      "expand-per-app": true
+    }
+  }
+}

@@ -15,7 +15,7 @@ spawn-sh-at-startup "waybar -c \"$HOME/.config/waybar/config-niri.jsonc\" -s \"$
 spawn-at-startup "Telegram"
 spawn-at-startup "throne"
 spawn-at-startup "zen-browser"
-spawn-at-startup "mako"
+spawn-at-startup "swaync"
 spawn-at-startup "wlsunset"
 spawn-at-startup "copyq"
 spawn-at-startup "com.super_productivity.SuperProductivity"
