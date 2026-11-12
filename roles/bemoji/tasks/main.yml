@@ -1,29 +1,10 @@
 ---
-- name: Ensure bemoji directory exists
-  ansible.builtin.file:
-    path: /tmp/bemoji
-    state: directory
+- name: Install bemoji
+  ansible.builtin.get_url:
+    url: https://raw.githubusercontent.com/marty-oehme/bemoji/main/bemoji
+    dest: /usr/local/bin/bemoji
+    owner: root
+    group: root
     mode: "0755"
-
-- name: Clone or update the bemoji repository
-  ansible.builtin.git:
-    repo: https://github.com/marty-oehme/bemoji.git
-    dest: /tmp/bemoji
-    update: true
-
-- name: Make the bemoji script executable
-  ansible.builtin.file:
-    path: /tmp/bemoji/bemoji
-    mode: '0755'
+    force: true
   become: true
-
-- name: Move bemoji to /usr/local/bin
-  ansible.builtin.command: mv /tmp/bemoji/bemoji /usr/local/bin/bemoji
-  args:
-    removes: /usr/local/bin/bemoji
-  become: true
-
-- name: Remove the bemoji directory
-  ansible.builtin.file:
-    path: /tmp/bemoji
-    state: absent
