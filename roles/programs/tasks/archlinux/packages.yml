@@ -30,6 +30,7 @@
     - qbittorrent
     - duf
     - lshw
+    - gvfs-dnssd # webdav support
     - telegram-desktop
     - nemo
     - just
