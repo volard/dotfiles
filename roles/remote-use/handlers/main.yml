@@ -1,0 +1,18 @@
+---
+- name: Restart remote-use Tailscale
+  ansible.builtin.systemd_service:
+    name: tailscaled.service
+    state: restarted
+  become: true
+
+- name: Validate remote-use firewall configuration
+  ansible.builtin.command: firewall-offline-cmd --check-config
+  changed_when: false
+  become: true
+  listen: Reload remote-use firewall
+
+- name: Reload remote-use firewall configuration
+  ansible.builtin.command: firewall-cmd --reload
+  changed_when: true
+  become: true
+  listen: Reload remote-use firewall

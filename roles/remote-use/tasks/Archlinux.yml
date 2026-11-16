@@ -1,0 +1,81 @@
+---
+- name: Check the remote desktop user
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['user_uid'] != 0
+    fail_msg: Run remote-use as the logged-in desktop user, using sudo for privileged tasks.
+
+- name: Install remote access packages
+  community.general.pacman:
+    name:
+      - tailscale
+      - firewalld
+      - python-firewall
+    state: present
+  become: true
+
+- name: Install Sunshine from AUR
+  ansible.builtin.include_tasks: roles/common_tasks/tasks/require_aur_packages.yml
+  vars:
+    aur_packages:
+      - sunshine-bin
+
+- name: Set the Tailscale UDP port to match its firewall rule
+  ansible.builtin.lineinfile:
+    path: /etc/default/tailscaled
+    regexp: '^PORT='
+    line: 'PORT="41641"'
+  become: true
+  notify: Restart remote-use Tailscale
+
+- name: Enable remote access system services
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+  loop:
+    - tailscaled.service
+    - firewalld.service
+  become: true
+
+- name: Install the Sunshine firewall zone for Tailscale
+  ansible.builtin.copy:
+    src: remote-use.xml
+    dest: /etc/firewalld/zones/remote-use.xml
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  notify: Reload remote-use firewall
+
+- name: Allow Tailscale direct connections in the default firewall zone
+  ansible.posix.firewalld:
+    port: 41641/udp
+    permanent: true
+    immediate: true
+    state: enabled
+  become: true
+
+- name: Remove legacy Sunshine streaming port rules from the default firewall zone
+  ansible.posix.firewalld:
+    port: "{{ item }}"
+    permanent: true
+    immediate: true
+    state: disabled
+  loop:
+    - 47984/tcp
+    - 47989/tcp
+    - 48010/tcp
+    - 47998-48000/udp
+  become: true
+
+- name: Enable and start Sunshine with the desktop session
+  ansible.builtin.systemd_service:
+    name: app-dev.lizardbyte.app.Sunshine.service
+    scope: user
+    daemon_reload: true
+    enabled: true
+    state: started
+  environment:
+    XDG_RUNTIME_DIR: "/run/user/{{ ansible_facts['user_uid'] }}"
+    DBUS_SESSION_BUS_ADDRESS: "unix:path=/run/user/{{ ansible_facts['user_uid'] }}/bus"

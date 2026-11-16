@@ -156,6 +156,11 @@
       tags:
         - niri
 
+    - role: remote-use
+      when: "'remote-use' in enabled_roles or 'remote-use' in selected_role_tags"
+      tags:
+        - remote-use
+
     - role: waybinder
       when: "'waybinder' in enabled_roles or 'waybinder' in selected_role_tags"
       tags:

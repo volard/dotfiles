@@ -10,5 +10,6 @@ enabled_roles:
   - git
   - voxtype
   - niri
+  - remote-use
   - bluetooth
   - chezmoi

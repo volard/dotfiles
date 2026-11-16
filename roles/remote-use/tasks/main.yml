@@ -1,0 +1,4 @@
+---
+- name: Configure remote access on Arch Linux
+  ansible.builtin.import_tasks: Archlinux.yml
+  when: ansible_facts['os_family'] == 'Archlinux'
