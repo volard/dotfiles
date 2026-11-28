@@ -9,11 +9,11 @@
     - swaylock
     - xwayland-satellite
     - fuzzel
+    - python-gobject
     - satty
-    - mako
+    - foot
+    - swaync
     - libnotify
-    - rofi
-    - rofimoji
     - slurp
     - btop
     - jq
@@ -24,6 +24,7 @@
     - copyq
     - gnupg
     - ttf-jetbrains-mono-nerd
+    - noto-fonts-emoji
     - qt6-wayland
     - qt5-wayland
     - wlsunset

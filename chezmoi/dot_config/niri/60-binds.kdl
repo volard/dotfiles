@@ -6,10 +6,11 @@
 // `niri msg action do-something`.
 
 binds {
-    Mod+Return  { spawn "wezterm"; }
-    Mod+D       { spawn "rofi" "-show" "drun"; }
-    Mod+P       { spawn "rofi" "-show" "window"; }
-    Mod+Shift+O { spawn "bemoji" "-n"; }
+    Mod+Return  { spawn "foot"; }
+    Ctrl+Shift+N repeat=false { spawn "swaync-client" "--toggle-panel"; }
+    Mod+D       { spawn "fuzzel"; }
+    Mod+P       { spawn "~/.config/niri/scripts/window_switcher.py"; }
+    Mod+Shift+O { spawn "env" "BEMOJI_PICKER_CMD=fuzzel --dmenu --font='Noto Color Emoji:size=16,JetBrains Mono:size=16' --prompt='Emoji: '" "bemoji" "-n"; }
     Mod+Slash   { spawn-sh "exec \"$HOME/.local/bin/waybinder\""; }
     Mod+O       repeat=false { toggle-overview; }
     Mod+Shift+Q repeat=false { close-window; }
