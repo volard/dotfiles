@@ -27,5 +27,3 @@ Existing Sunshine settings, pairings, and Tailscale authentication are preserved
 Keep the laptop awake with niri running. This role does not change suspend,
 screen locking, or router settings. Direct connectivity still depends on both networks.
 
-If Ansible selects a broken mise Python shim, set
-`ANSIBLE_PYTHON_INTERPRETER=/usr/bin/python3` when running the playbook.

@@ -13,3 +13,4 @@ enabled_roles:
   - remote-use
   - bluetooth
   - chezmoi
+  - remote-use
