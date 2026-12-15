@@ -20,7 +20,6 @@ spawn-at-startup "wlsunset"
 spawn-at-startup "copyq"
 spawn-at-startup "com.super_productivity.SuperProductivity"
 spawn-at-startup "nm-applet" "--indicator"
-spawn-sh-at-startup "sleep 2 && firewall-applet"
 
 hotkey-overlay {
     // Avoid auto-showing the important hotkeys menu.
