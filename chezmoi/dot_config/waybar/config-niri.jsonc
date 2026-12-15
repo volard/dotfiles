@@ -12,18 +12,18 @@
 
   "include": ["~/.config/waybar/modules.json"],
 
-  "modules-left": ["niri/workspaces", "clock", "niri/language"],
+  "modules-left": ["clock", "niri/language"],
 
   "modules-center": [],
 
   "modules-right": [
     "custom/voxtype",
-    "network",
     "pulseaudio#microphone",
     "pulseaudio",
     "backlight",
     "cpu",
     "memory",
+    "disk",
     "battery",
     "power-profiles-daemon",
     "idle_inhibitor",

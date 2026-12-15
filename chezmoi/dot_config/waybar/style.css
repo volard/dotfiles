@@ -54,6 +54,7 @@ window#waybar {
 #backlight,
 #cpu,
 #memory,
+#disk,
 #battery,
 #power-profiles-daemon,
 #idle_inhibitor,
@@ -65,7 +66,7 @@ window#waybar {
     border-radius: 0 10px 10px 0;
     margin: 6px 6px 0 0;
     padding: 5px 0;
-    min-width: 32px;
+    min-width: 40px;
 }
 
 #workspaces {
@@ -160,6 +161,10 @@ window#waybar {
     color: @mauve;
 }
 
+#disk {
+    color: @teal;
+}
+
 #battery {
     color: @green;
 }
@@ -207,7 +212,7 @@ window#waybar {
 }
 
 #tray {
-    padding: 8px 4px;
+    padding: 8px 0;
 }
 
 #custom-power {

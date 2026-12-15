@@ -16,6 +16,7 @@
     - tmux
     - nix
     - power-profiles-daemon
+    - gnome-power-manager
     - swayosd
     - direnv
     - zip

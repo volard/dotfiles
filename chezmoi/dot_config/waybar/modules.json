@@ -133,8 +133,19 @@
     }
   },
 
+  "disk": {
+    "interval": 30,
+    "paths": ["/"],
+    "unit": "GiB",
+    "format": "󰋊\n{specific_free:.0f}\nGiB",
+    "justify": "center",
+    "tooltip-format": "{path}: {free} free / {total} total ({percentage_free}% free)",
+    "on-click": "foot --app-id=waybar-tool --title=waybar_duf --window-size-pixels=1500x760 --hold -- duf"
+  },
+
   "battery": {
     "interval": 5,
+    "on-click": "gnome-power-statistics",
     "format": "{icon}\n{capacity}%",
     "format-icons": ["", "", "", "", ""],
     "format-charging": "\n{capacity}%",
