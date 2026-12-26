@@ -17,7 +17,6 @@
   "modules-center": [],
 
   "modules-right": [
-    "custom/voxtype",
     "pulseaudio#microphone",
     "pulseaudio",
     "backlight",

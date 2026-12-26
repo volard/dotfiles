@@ -45,7 +45,6 @@ window#waybar {
 
 #workspaces,
 #clock,
-#custom-voxtype,
 #niri-language,
 #language,
 #network,
@@ -101,10 +100,6 @@ window#waybar {
 #clock {
     padding: 10px 0;
     color: @warm;
-}
-
-#custom-voxtype {
-    color: @rose;
 }
 
 #niri-language,

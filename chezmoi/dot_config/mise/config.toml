@@ -1,2 +1,5 @@
 [settings]
 auto_update=true
+
+[settings.shims]
+exclude = ["python", "python3", "pip", "pip3"]

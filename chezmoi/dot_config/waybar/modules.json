@@ -1,11 +1,4 @@
 {
-  "custom/voxtype": {
-    "exec": "voxtype status --follow --format json",
-    "return-type": "json",
-    "format": "{}",
-    "tooltip": true
-  },
-
   "niri/workspaces": {
     "disable-scroll": true,
     "all-outputs": true,
